@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografis Polusi Udara Global</title>
+    <style>
+        @font-face {
+            font-family: 'Bebas Neue';
+            src: local('Impact'), local('Arial Black');
+            font-weight: bold;
+        }
+        
+        :root {
+            --good: #00E400;
+            --moderate: #FFFF00;
+            --usg: #FF7E00;
+            --unhealthy: #FF0000;
+            --very-unhealthy: #8F3F97;
+            --hazardous: #7E0023;
+            --dark-bg: #0a1628;
+            --accent-blue: #00d4ff;
+            --accent-orange: #ff6b35;
+            --text-light: #ffffff;
+            --text-muted: #a0aec0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @page {
+            size: A3 portrait;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            width: 297mm;
+            height: 420mm;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .poster {
+            width: 100%;
+            height: 100%;
+            padding: 12mm;
+            position: relative;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(143, 63, 151, 0.08) 0%, transparent 60%),
+                linear-gradient(180deg, #0a1628 0%, #1a2744 50%, #0d1929 100%);
+        }
+
+        /* Decorative elements */
+        .poster::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 2px 2px, rgba(255,255,255,0.03) 1px, transparent 0);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 8mm;
+            position: relative;
+            padding-bottom: 6mm;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-orange));
+            color: white;
+            padding: 2mm 6mm;
+            border-radius: 20px;
+            font-size: 8pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 4mm;
+        }
+
+        .main-title {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 42pt;
+            letter-spacing: 3px;
+            line-height: 1;
+            margin-bottom: 2mm;
+            background: linear-gradient(135deg, #fff 0%, var(--accent-blue) 50%, var(--accent-orange) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 11pt;
+            color: var(--text-muted);
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Main Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6mm;
+            height: calc(100% - 70mm);
+        }
+
+        .left-column, .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 5mm;
+        }
+
+        /* Card Styles */
+        .card {
+            background: rgba(255,255,255,0.03);
+            border-radius: 4mm;
+            padding: 5mm;
+            border: 1px solid rgba(255,255,255,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-orange));
+        }
+
+        .card-title {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 14pt;
+            letter-spacing: 1px;
+            margin-bottom: 3mm;
+            color: var(--accent-blue);
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+        }
+
+        .card-title .icon {
+            width: 6mm;
+            height: 6mm;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-orange));
+            border-radius: 2mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10pt;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4mm;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(255, 107, 53, 0.05));
+            border-radius: 3mm;
+            padding: 4mm;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .stat-number {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 24pt;
+            color: var(--accent-blue);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 7pt;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 1mm;
+        }
+
+        /* AQI Scale */
+        .aqi-scale {
+            display: flex;
+            gap: 1mm;
+            margin: 3mm 0;
+        }
+
+        .aqi-item {
+            flex: 1;
+            padding: 2mm;
+            border-radius: 2mm;
+            text-align: center;
+        }
+
+        .aqi-item.good { background: var(--good); color: #000; }
+        .aqi-item.moderate { background: var(--moderate); color: #000; }
+        .aqi-item.usg { background: var(--usg); color: #000; }
+        .aqi-item.unhealthy { background: var(--unhealthy); color: #fff; }
+        .aqi-item.very-unhealthy { background: var(--very-unhealthy); color: #fff; }
+        .aqi-item.hazardous { background: var(--hazardous); color: #fff; }
+
+        .aqi-value {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 10pt;
+        }
+
+        .aqi-label {
+            font-size: 5pt;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* Bar Chart */
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 2mm;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+        }
+
+        .bar-label {
+            width: 22mm;
+            font-size: 7pt;
+            font-weight: 500;
+            text-align: right;
+        }
+
+        .bar-container {
+            flex: 1;
+            height: 5mm;
+            background: rgba(255,255,255,0.1);
+            border-radius: 1mm;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 1mm;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 2mm;
+            font-size: 6pt;
+            font-weight: 700;
+            transition: width 0.5s ease;
+        }
+
+        .bar-fill.high { background: linear-gradient(90deg, var(--unhealthy), var(--hazardous)); }
+        .bar-fill.medium { background: linear-gradient(90deg, var(--usg), var(--unhealthy)); }
+        .bar-fill.low { background: linear-gradient(90deg, var(--good), var(--moderate)); }
+
+        /* Pie Chart */
+        .pie-section {
+            display: flex;
+            align-items: center;
+            gap: 5mm;
+        }
+
+        .pie-chart {
+            width: 50mm;
+            height: 50mm;
+            border-radius: 50%;
+            background: conic-gradient(
+                var(--good) 0deg 54deg,
+                var(--moderate) 54deg 126deg,
+                var(--usg) 126deg 180deg,
+                var(--unhealthy) 180deg 252deg,
+                var(--very-unhealthy) 252deg 306deg,
+                var(--hazardous) 306deg 360deg
+            );
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .pie-chart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 25mm;
+            height: 25mm;
+            background: var(--dark-bg);
+            border-radius: 50%;
+        }
+
+        .pie-chart::after {
+            content: '11.220';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 14pt;
+            color: var(--accent-blue);
+        }
+
+        .pie-legend {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5mm;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+            font-size: 7pt;
+        }
+
+        .legend-color {
+            width: 3mm;
+            height: 3mm;
+            border-radius: 1mm;
+        }
+
+        .legend-pct {
+            font-weight: 700;
+            width: 10mm;
+        }
+
+        /* Line Chart Visual */
+        .line-chart {
+            height: 35mm;
+            display: flex;
+            align-items: flex-end;
+            gap: 3mm;
+            padding: 3mm 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+        }
+
+        .line-chart::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 50%;
+            border-top: 1px dashed rgba(255,255,255,0.1);
+        }
+
+        .year-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1mm;
+        }
+
+        .year-bar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--accent-blue), var(--accent-orange));
+            border-radius: 1mm 1mm 0 0;
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 1mm;
+            font-size: 6pt;
+            font-weight: 700;
+        }
+
+        .year-label {
+            font-size: 7pt;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        /* What-If Section */
+        .whatif-visual {
+            display: flex;
+            align-items: center;
+            gap: 3mm;
+            margin: 3mm 0;
+        }
+
+        .whatif-arrow {
+            display: flex;
+            align-items: center;
+            gap: 2mm;
+            flex: 1;
+        }
+
+        .whatif-box {
+            padding: 3mm 4mm;
+            border-radius: 2mm;
+            text-align: center;
+        }
+
+        .whatif-box.current {
+            background: linear-gradient(135deg, var(--unhealthy), var(--very-unhealthy));
+        }
+
+        .whatif-box.target {
+            background: linear-gradient(135deg, var(--good), #00c853);
+        }
+
+        .whatif-box .value {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 18pt;
+        }
+
+        .whatif-box .label {
+            font-size: 6pt;
+            text-transform: uppercase;
+        }
+
+        .arrow-line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, var(--unhealthy), var(--good));
+            position: relative;
+        }
+
+        .arrow-line::after {
+            content: '▶';
+            position: absolute;
+            right: -3mm;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--good);
+            font-size: 8pt;
+        }
+
+        .reduction-badge {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-orange));
+            padding: 2mm 4mm;
+            border-radius: 3mm;
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 16pt;
+            text-align: center;
+        }
+
+        /* Top Cities */
+        .cities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3mm;
+        }
+
+        .cities-section h4 {
+            font-size: 8pt;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2mm;
+            padding-bottom: 1mm;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cities-section.polluted h4 { color: var(--unhealthy); }
+        .cities-section.clean h4 { color: var(--good); }
+
+        .city-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 7pt;
+            padding: 1mm 0;
+            border-bottom: 1px dotted rgba(255,255,255,0.05);
+        }
+
+        .city-item .aqi {
+            font-weight: 700;
+        }
+
+        .cities-section.polluted .aqi { color: var(--unhealthy); }
+        .cities-section.clean .aqi { color: var(--good); }
+
+        /* Key Findings */
+        .findings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3mm;
+        }
+
+        .finding-item {
+            background: rgba(255,255,255,0.02);
+            padding: 3mm;
+            border-radius: 2mm;
+            border-left: 2px solid var(--accent-blue);
+        }
+
+        .finding-item .number {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 20pt;
+            color: var(--accent-orange);
+            line-height: 1;
+        }
+
+        .finding-item .text {
+            font-size: 7pt;
+            color: var(--text-muted);
+            margin-top: 1mm;
+        }
+
+        /* Footer */
+        .footer {
+            position: absolute;
+            bottom: 8mm;
+            left: 12mm;
+            right: 12mm;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 4mm;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-left {
+            font-size: 7pt;
+            color: var(--text-muted);
+        }
+
+        .footer-left strong {
+            color: var(--text-light);
+            display: block;
+            margin-bottom: 1mm;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-logo {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 12pt;
+            letter-spacing: 2px;
+            color: var(--accent-blue);
+        }
+
+        .footer-course {
+            font-size: 6pt;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Missing Values Visual */
+        .missing-visual {
+            display: flex;
+            gap: 2mm;
+            margin: 2mm 0;
+        }
+
+        .missing-bar {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1mm;
+        }
+
+        .missing-fill {
+            width: 100%;
+            background: rgba(255,255,255,0.1);
+            border-radius: 1mm;
+            position: relative;
+            height: 8mm;
+        }
+
+        .missing-fill-inner {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, var(--accent-orange), var(--accent-blue));
+            border-radius: 1mm;
+        }
+
+        .missing-label {
+            font-size: 5pt;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .missing-pct {
+            font-size: 6pt;
+            font-weight: 700;
+            color: var(--accent-orange);
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15), rgba(255, 107, 53, 0.1));
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 3mm;
+            padding: 4mm;
+            text-align: center;
+            margin-top: 3mm;
+        }
+
+        .highlight-box .big-text {
+            font-family: Impact, 'Arial Black', sans-serif;
+            font-size: 28pt;
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .highlight-box .small-text {
+            font-size: 8pt;
+            color: var(--text-muted);
+        }
+
+        /* Seasonal Pattern */
+        .seasonal-chart {
+            display: flex;
+            align-items: flex-end;
+            gap: 1mm;
+            height: 20mm;
+            margin: 2mm 0;
+        }
+
+        .month-bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--accent-blue), transparent);
+            border-radius: 1mm 1mm 0 0;
+            position: relative;
+        }
+
+        .month-bar::after {
+            content: attr(data-month);
+            position: absolute;
+            bottom: -4mm;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5pt;
+            color: var(--text-muted);
+        }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-badge">Eksplorasi & Visualisasi Big Data</div>
+            <h1 class="main-title">ANALISIS KUALITAS UDARA GLOBAL</h1>
+            <p class="subtitle">Eksplorasi Data Air Quality Index (AQI) dari 25 Negara dan 187 Kota Menggunakan Microsoft Excel</p>
+        </header>
+
+        <!-- Stats Row -->
+        <div class="stats-row" style="margin-bottom: 6mm;">
+            <div class="stat-box">
+                <div class="stat-number">11.220</div>
+                <div class="stat-label">Total Data</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">25</div>
+                <div class="stat-label">Negara</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">187</div>
+                <div class="stat-label">Kota</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number">5 Tahun</div>
+                <div class="stat-label">2020-2024</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- AQI Scale Card -->
+                <div class="card">
+                    <div class="card-title">
+                        <span class="icon">📊</span>
+                        Skala Air Quality Index (AQI)
+                    </div>
+                    <div class="aqi-scale">
+                        <div class="aqi-item good">
+                            <div class="aqi-value">0-50</div>
+                            <div class="aqi-label">Good</div>
+                        </div>
+                        <div class="aqi-item moderate">
+                            <div class="aqi-value">51-100</div>
+                            <div class="aqi-label">Moderate</div>
+                        </div>
+                        <div class="aqi-item usg">
+                            <div class="aqi-value">101-150</div>
+                            <div class="aqi-label">USG</div>
+                        </div>
+                        <div class="aqi-item unhealthy">
+                            <div class="aqi-value">151-200</div>
+                            <div class="aqi-label">Unhealthy</div>
+                        </div>
+                        <div class="aqi-item very-unhealthy">
+                            <div class="aqi-value">201-300</div>
+                            <div class="aqi-label">V. Unhealthy</div>
+                        </div>
+                        <div class="aqi-item hazardous">
+                            <div class="aqi-value">>300</div>
+                            <div class="aqi-label">Hazardous</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Country Ranking -->
+                <div class="card" style="flex: 1;">
+                    <div class="card-title">
+                        <span class="icon">🌍</span>
+                        Rata-rata AQI per Negara
+                    </div>
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <span class="bar-label">India</span>
+                            <div class="bar-container">
+                                <div class="bar-fill high" style="width: 95%;">180</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Pakistan</span>
+                            <div class="bar-container">
+                                <div class="bar-fill high" style="width: 90%;">172</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Bangladesh</span>
+                            <div class="bar-container">
+                                <div class="bar-fill high" style="width: 85%;">165</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">China</span>
+                            <div class="bar-container">
+                                <div class="bar-fill medium" style="width: 70%;">135</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Indonesia</span>
+                            <div class="bar-container">
+                                <div class="bar-fill medium" style="width: 55%;">108</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Brazil</span>
+                            <div class="bar-container">
+                                <div class="bar-fill medium" style="width: 45%;">88</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Japan</span>
+                            <div class="bar-container">
+                                <div class="bar-fill low" style="width: 30%;">58</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Germany</span>
+                            <div class="bar-container">
+                                <div class="bar-fill low" style="width: 27%;">52</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Australia</span>
+                            <div class="bar-container">
+                                <div class="bar-fill low" style="width: 23%;">45</div>
+                            </div>
+                        </div>
+                        <div class="bar-item">
+                            <span class="bar-label">Canada</span>
+                            <div class="bar-container">
+                                <div class="bar-fill low" style="width: 20%;">42</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trend Chart -->
+                <div class="card">
+                    <div class="card-title">
+                        <span class="icon">📈</span>
+                        Tren AQI Tahunan (2020-2024)
+                    </div>
+                    <div class="line-chart">
+                        <div class="year-column">
+                            <div class="year-bar" style="height: 22mm;">98</div>
+                            <span class="year-label">2020</span>
+                        </div>
+                        <div class="year-column">
+                            <div class="year-bar" style="height: 28mm;">112</div>
+                            <span class="year-label">2021</span>
+                        </div>
+                        <div class="year-column">
+                            <div class="year-bar" style="height: 30mm;">118</div>
+                            <span class="year-label">2022</span>
+                        </div>
+                        <div class="year-column">
+                            <div class="year-bar" style="height: 27mm;">108</div>
+                            <span class="year-label">2023</span>
+                        </div>
+                        <div class="year-column">
+                            <div class="year-bar" style="height: 29mm;">115</div>
+                            <span class="year-label">2024</span>
+                        </div>
+                    </div>
+                    <p style="font-size: 6pt; color: var(--text-muted); text-align: center; margin-top: 2mm;">
+                        📉 Penurunan AQI tahun 2020 akibat lockdown COVID-19
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Distribution Pie -->
+                <div class="card">
+                    <div class="card-title">
+                        <span class="icon">🥧</span>
+                        Distribusi Kategori AQI
+                    </div>
+                    <div class="pie-section">
+                        <div class="pie-chart"></div>
+                        <div class="pie-legend">
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--good);"></div>
+                                <span class="legend-pct">15%</span>
+                                <span>Good</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--moderate);"></div>
+                                <span class="legend-pct">20%</span>
+                                <span>Moderate</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--usg);"></div>
+                                <span class="legend-pct">15%</span>
+                                <span>USG</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--unhealthy);"></div>
+                                <span class="legend-pct">20%</span>
+                                <span>Unhealthy</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--very-unhealthy);"></div>
+                                <span class="legend-pct">15%</span>
+                                <span>V. Unhealthy</span>
+                            </div>
+                            <div class="legend-item">
+                                <div class="legend-color" style="background: var(--hazardous);"></div>
+                                <span class="legend-pct">15%</span>
+                                <span>Hazardous</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p style="font-size: 7pt; color: var(--text-muted); text-align: center; margin-top: 2mm;">
+                        ⚠️ <strong style="color: var(--accent-orange);">50%</strong> data berada dalam kategori tidak sehat
+                    </p>
+                </div>
+
+                <!-- Missing Values -->
+                <div class="card">
+                    <div class="card-title">
+                        <span class="icon">❓</span>
+                        Missing Values dalam Dataset
+                    </div>
+                    <div class="missing-visual">
+                        <div class="missing-bar">
+                            <div class="missing-fill">
+                                <div class="missing-fill-inner" style="height: 58%;"></div>
+                            </div>
+                            <div class="missing-pct">5.8%</div>
+                            <div class="missing-label">CO</div>
+                        </div>
+                        <div class="missing-bar">
+                            <div class="missing-fill">
+                                <div class="missing-fill-inner" style="height: 56%;"></div>
+                            </div>
+                            <div class="missing-pct">5.6%</div>
+                            <div class="missing-label">O3</div>
+                        </div>
+                        <div class="missing-bar">
+                            <div class="missing-fill">
+                                <div class="missing-fill-inner" style="height: 63%;"></div>
+                            </div>
+                            <div class="missing-pct">6.3%</div>
+                            <div class="missing-label">NO2</div>
+                        </div>
+                        <div class="missing-bar">
+                            <div class="missing-fill">
+                                <div class="missing-fill-inner" style="height: 41%;"></div>
+                            </div>
+                            <div class="missing-pct">4.1%</div>
+                            <div class="missing-label">PM2.5</div>
+                        </div>
+                        <div class="missing-bar">
+                            <div class="missing-fill">
+                                <div class="missing-fill-inner" style="height: 62%;"></div>
+                            </div>
+                            <div class="missing-pct">6.2%</div>
+                            <div class="missing-label">Temp</div>
+                        </div>
+                    </div>
+                    <p style="font-size: 7pt; text-align: center; color: var(--text-muted);">
+                        Total: <strong style="color: var(--accent-orange);">6.936</strong> missing values (<strong>7.8%</strong> dari dataset)
+                    </p>
+                </div>
+
+                <!-- Top Cities -->
+                <div class="card">
+                    <div class="card-title">
+                        <span class="icon">🏙️</span>
+                        Perbandingan Kota
+                    </div>
+                    <div class="cities-grid">
+                        <div class="cities-section polluted">
+                            <h4>🔴 Paling Terpolusi</h4>
+                            <div class="city-item">
+                                <span>New Delhi, India</span>
+                                <span class="aqi">245</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Lahore, Pakistan</span>
+                                <span class="aqi">228</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Dhaka, Bangladesh</span>
+                                <span class="aqi">215</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Karachi, Pakistan</span>
+                                <span class="aqi">198</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Beijing, China</span>
+                                <span class="aqi">185</span>
+                            </div>
+                        </div>
+                        <div class="cities-section clean">
+                            <h4>🟢 Paling Bersih</h4>
+                            <div class="city-item">
+                                <span>Canberra, Australia</span>
+                                <span class="aqi">32</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Vancouver, Canada</span>
+                                <span class="aqi">35</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Sydney, Australia</span>
+                                <span class="aqi">38</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Stockholm, Sweden</span>
+                                <span class="aqi">41</span>
+                            </div>
+                            <div class="city-item">
+                                <span>Munich, Germany</span>
+                                <span class="aqi">44</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- What-If Analysis -->
+                <div class="card">
+                    <div class="card-title">
+                        <span class="icon">🎯</span>
+                        What-If Analysis: Target WHO
+                    </div>
+                    <div class="whatif-visual">
+                        <div class="whatif-box current">
+                            <div class="value">111</div>
+                            <div class="label">AQI Saat Ini</div>
+                        </div>
+                        <div class="arrow-line"></div>
+                        <div class="whatif-box target">
+                            <div class="value">≤50</div>
+                            <div class="label">Target WHO</div>
+                        </div>
+                    </div>
+                    <div class="highlight-box">
+                        <div class="big-text">55%</div>
+                        <div class="small-text">Penurunan Polusi Diperlukan untuk Mencapai Target</div>
+                    </div>
+                </div>
+
+                <!-- Key Findings -->
+                <div class="card" style="flex: 1;">
+                    <div class="card-title">
+                        <span class="icon">💡</span>
+                        Temuan Utama
+                    </div>
+                    <div class="findings-grid">
+                        <div class="finding-item">
+                            <div class="number">3x</div>
+                            <div class="text">AQI Asia Selatan lebih tinggi dari rata-rata global</div>
+                        </div>
+                        <div class="finding-item">
+                            <div class="number">-15%</div>
+                            <div class="text">Penurunan AQI saat lockdown COVID-19</div>
+                        </div>
+                        <div class="finding-item">
+                            <div class="number">PM2.5</div>
+                            <div class="text">Polutan dominan di seluruh wilayah</div>
+                        </div>
+                        <div class="finding-item">
+                            <div class="number">Winter</div>
+                            <div class="text">AQI tertinggi pada musim dingin</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-left">
+                <strong>Kelompok X</strong>
+                [Nama Anggota 1] • [Nama Anggota 2] • [Nama Anggota 3]<br>
+                Program Studi [Nama Prodi] • Universitas [Nama Universitas]
+            </div>
+            <div class="footer-right">
+                <div class="footer-logo">BIG DATA PROJECT 2026</div>
+                <div class="footer-course">Eksplorasi dan Visualisasi Big Data</div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
